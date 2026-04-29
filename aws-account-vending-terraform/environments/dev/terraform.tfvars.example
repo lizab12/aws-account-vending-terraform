@@ -1,0 +1,31 @@
+aws_region = "us-east-1"
+
+default_tags = {
+  ManagedBy = "Terraform"
+  Platform  = "AccountVending"
+}
+
+identity_store_id = "d-1234567890"
+sso_instance_arn  = "arn:aws:sso:::instance/ssoins-1234567890abcdef"
+
+accounts = {
+  sandbox = {
+    name      = "sandbox-example"
+    email     = "aws-sandbox-example@example.com"
+    parent_id = "ou-abcd-12345678"
+    tags = {
+      Environment = "sandbox"
+      CostCenter  = "12345"
+    }
+  }
+}
+
+permission_set_groups = {
+  sandbox = [
+    {
+      permission_set_arn = "arn:aws:sso:::permissionSet/ssoins-1234567890abcdef/ps-1234567890abcdef"
+      group_id           = "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}
+
